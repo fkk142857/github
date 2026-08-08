@@ -1,6 +1,19 @@
 <script setup>
+import { onMounted } from 'vue'
+import { getCategoryAPI } from '@/apis/layout.js'
+import { ref } from 'vue'
 import LayoutHeaderUl from './LayoutHeaderUl.vue'
 import HeaderCart from './HeaderCart.vue'
+
+const categoryList = ref([])
+const getCategory = async () => {
+  const res = await getCategoryAPI()
+  categoryList.value = res.data
+  console.log('获取头部导航列表', res)
+}
+onMounted(() => {
+  getCategory()
+})
 </script>
 
 <template>
@@ -9,6 +22,11 @@ import HeaderCart from './HeaderCart.vue'
       <h1 class="logo">
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
+      <ul class="app-header-nav">
+        <li v-for="item in categoryList" :key="item.id">
+          <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
+        </li>
+      </ul>
 
       <LayoutHeaderUl />
       <div class="search">
