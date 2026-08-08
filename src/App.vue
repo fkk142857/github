@@ -1,14 +1,11 @@
 <script setup>
-// import HelloWorld from '@/components/HelloWorld.vue'
-// import HelloWorld2 from '@/components/HelloWorld2.vue'
+// 验证 Element Plus 按需自动导入 + 自定义主题(#e1251b)
 </script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div style="padding: 40px">
+    <el-button type="primary">小兔鲜主色按钮</el-button>
+    <el-button type="primary" plain>浅色按钮</el-button>
+    <el-button type="primary" disabled>禁用按钮</el-button>
+  </div>
 </template>
-
-<style scoped></style>

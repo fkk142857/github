@@ -1,0 +1,98 @@
+// ============================================================
+// Element Plus 主题变量覆盖 —— 小兔鲜品牌视觉
+// 通过 @forward ... with 覆盖 element-plus/theme-chalk 的变量
+// 说明:map 类型变量会被 deep-merge,只写想改的键即可
+// 其余 light-*/dark-* 色阶会自动基于 base 计算,无需逐个设置
+// 可覆盖变量组:colors / text-color / border-color / fill-color /
+//   bg-color / border-radius / box-shadow / font-family / font-size /
+//   z-index / common-component-size / overlay-color / mask-color ...
+// ============================================================
+
+@forward 'element-plus/theme-chalk/src/common/var.scss' with ( // ---------- 品牌色 ----------
+  $colors: ( // 主色:小兔鲜红
+    'primary': ('base': #e1251b,
+    ),
+    // 成功
+    'success': ('base': #67c23a,
+    ),
+    // 警告
+    'warning': ('base': #e6a23c,
+    ),
+    // 危险 / 错误
+    'danger': ('base': #f56c6c,
+    ),
+    'error': ('base': #f56c6c,
+    ),
+    // 信息
+    'info': ('base': #909399,
+    ),
+  ),
+
+  // ---------- 文字颜色 ----------
+  $text-color: ('primary': #303133, // 主要文字
+    'regular': #606266, // 常规文字
+    'secondary': #909399, // 次要文字
+    'placeholder': #a8abb2, // 占位文字
+    'disabled': #c0c4cc, // 禁用文字
+  ),
+
+  // ---------- 边框颜色 ----------
+  $border-color: ('': #dcdfe6, // 一级边框
+    'light': #e4e7ed, // 二级边框
+    'lighter': #ebeef5, // 三级边框
+    'extra-light': #f2f6fc,
+    'dark': #d4d7de,
+    'darker': #cdd0d6,
+  ),
+
+  // ---------- 填充颜色 ----------
+  $fill-color: ('': #f0f2f5,
+    'light': #f5f7fa,
+    'lighter': #fafafa,
+    'extra-light': #fafcff,
+    'dark': #ebedf0,
+    'blank': #ffffff,
+  ),
+
+  // ---------- 背景颜色 ----------
+  $bg-color: ('': #ffffff, // 默认背景
+    'page': #f2f3f5, // 页面背景
+    'overlay': #ffffff, // 浮层背景
+  ),
+
+  // ---------- 圆角 ----------
+  $border-radius: ('base': 4px, // 常规圆角
+    'small': 2px, // 小圆角
+    'round': 20px, // 胶囊
+    'circle': 100%, // 圆形
+  ),
+
+  // ---------- 阴影 ----------
+  $box-shadow: ('': (0px 12px 32px 4px rgba(0, 0, 0, 0.04),
+      0px 8px 20px rgba(0, 0, 0, 0.08),
+    ),
+    'light': (0px 0px 12px rgba(0, 0, 0, 0.12),
+    ),
+    'lighter': (0px 0px 6px rgba(0, 0, 0, 0.12),
+    ),
+    'dark': (0px 16px 48px 16px rgba(0, 0, 0, 0.08),
+      0px 12px 32px rgba(0, 0, 0, 0.12),
+      0px 8px 16px -8px rgba(0, 0, 0, 0.16),
+    ),
+  ),
+
+  // ---------- 字号 ----------
+  $font-size: ('extra-large': 20px,
+    'large': 18px,
+    'medium': 16px,
+    'base': 14px, // 默认字号
+    'small': 13px,
+    'extra-small': 12px,
+  ),
+
+  // ---------- 组件尺寸(高) ----------
+  $common-component-size: ('large': 40px,
+    'default': 32px,
+    'small': 24px,
+  ),
+);

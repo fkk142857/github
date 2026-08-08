@@ -19,13 +19,24 @@ export default defineConfig({
     }),
     Components({
       dts: 'src/components.d.ts',
-      resolvers: [ElementPlusResolver()],
+      resolvers: [
+        //配置element-plus按需引入，importStyle: 'sass'表示使用sass样式
+        ElementPlusResolver({ importStyle: 'sass' }),
+      ],
     }),
   ],
   resolve: {
     // 实际上就是在vite.config.js中配置别名，@指向src目录
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        //自动导入element-plus的scss样式文件，避免每个组件都要手动导入
+        additionalData: '@use "@/styles/element/index.scss" as *;',
+      },
     },
   },
 })
