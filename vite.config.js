@@ -34,9 +34,13 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        //自动导入element-plus的scss样式文件，避免每个组件都要手动导入
-        additionalData: '@use "@/styles/element/index.scss" as *;',
-      },
+        // 自动注入全局 scss 变量(element 主题 + 小兔鲜全局变量)
+        additionalData: (content, filename) => {
+          // var.scss 自身不注入,避免循环引用
+          if (filename.endsWith('var.scss')) return content
+          return '@use "@/styles/element/common.scss" as *;@use "@/styles/var.scss" as *;' + content
+        },
+      }
     },
   },
   // 开发服务器代理:解决跨域(CORS)

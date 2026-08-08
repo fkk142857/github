@@ -1,0 +1,123 @@
+// ============================================
+// 全局初始化样式文件
+// 引入小兔鲜全局变量 + 基础重置 + 通用工具类
+// ============================================
+
+// 引入全局变量
+@use './var.scss' as *;
+
+// ---------- 基础重置 ----------
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  font-size: 14px;
+  color: $txtColor;
+  background-color: #f7f7f7;
+  -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+  font-weight: normal;
+}
+
+a {
+  color: $txtColor;
+  text-decoration: none;
+
+  &:hover {
+    color: $helpColor;
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+// ---------- 通用容器 ----------
+.container {
+  width: 1240px;
+  margin: 0 auto;
+}
+
+// ---------- 文本溢出省略 ----------
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  // -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+// ---------- flex 工具类 ----------
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+// ---------- 文本对齐 ----------
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
