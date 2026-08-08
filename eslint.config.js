@@ -10,7 +10,13 @@ export default defineConfig([
     files: ['**/*.{vue,js,mjs,jsx}'],
   },
 
-  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
+  globalIgnores([
+    '**/dist/**',
+    '**/dist-ssr/**',
+    '**/coverage/**',
+    // 旧式 eslintrc 配置(ESLint 10 下不生效),无需 lint
+    '**/.eslintrc.cjs',
+  ]),
 
   {
     languageOptions: {
@@ -22,6 +28,13 @@ export default defineConfig([
 
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
+
+  {
+    rules: {
+      // 路由组件常命名为 index.vue(单数),关闭该命名规则
+      'vue/multi-word-component-names': 'off',
+    },
+  },
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 ])

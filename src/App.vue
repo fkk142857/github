@@ -3,6 +3,9 @@
 </script>
 
 <template>
+  <!-- 一级路由出口组件 -->
+   <!-- //RouterView 组件是 Vue Router 提供的一个组件，用于在应用程序中显示匹配的路由组件。它充当了一个占位符，告诉 Vue Router 在该位置渲染当前匹配的路由组件。 -->
+   <RouterView />
   <div style="padding: 40px">
     <el-button type="primary">小兔鲜主色按钮</el-button>
     <el-button type="primary" plain>浅色按钮</el-button>
