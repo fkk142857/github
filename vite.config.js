@@ -39,4 +39,15 @@ export default defineConfig({
       },
     },
   },
+  // 开发服务器代理:解决跨域(CORS)
+  server: {
+    proxy: {
+      // 浏览器请求 /api/xxx → vite 转发到目标服务器 /xxx
+      '/api': {
+        target: 'https://pcapi-xiaotuxian-front-devtest.itheima.net',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
 })
