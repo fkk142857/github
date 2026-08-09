@@ -26,9 +26,13 @@ const lazy = {
   }
 }
 
-// 插件形式，方便在 main.js 中统一注册
-export default {
+// 插件对象：install 时把 lazy 指令注册为 v-lazy
+const lazyPlugin = {
   install(app) {
     app.directive('lazy', lazy)
   }
 }
+
+// 默认导出 + 具名导出，兼容 import lazyPlugin 和 import { lazyPlugin } 两种写法
+export default lazyPlugin
+export { lazyPlugin }
