@@ -7,7 +7,7 @@ import HomeProduct from './components/HomeProduct.vue'
 </script>
 
 <template>
-  <div class="container">
+  <div class="container home-container">
     <HomeCategory />
     <HomeBanner />
   </div>
@@ -15,3 +15,10 @@ import HomeProduct from './components/HomeProduct.vue'
   <HomeHot />
   <HomeProduct />
 </template>
+
+<style scoped lang='scss'>
+// 作为 HomeBanner 绝对定位的基准容器
+.home-container {
+  position: relative;
+}
+</style>

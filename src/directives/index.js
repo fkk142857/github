@@ -20,7 +20,9 @@ const lazy = {
     el._lazyObserver = observer
   },
   unmounted(el) {
-    el._lazyObserver && el._lazyObserver.disconnect()
+    if (el._lazyObserver) {
+      el._lazyObserver.disconnect()
+    }
   }
 }
 
