@@ -1,4 +1,5 @@
 <script setup>
+import { useCategoryStore } from '@/stores/category.js';
 import LayoutHeaderUl from './LayoutHeaderUl.vue'
 // vueUse
 import { useScroll } from '@vueuse/core'
@@ -12,7 +13,12 @@ const { y } = useScroll(window)
     <div class="container">
       <RouterLink class="logo" to="/" />
       <!-- 导航区域 -->
-
+      <ul>
+        <li><RouterLink to="/">首页</RouterLink></li>
+        <li class="home" v-for="item in useCategoryStore.categoryList" :key="item.id">
+          <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
+        </li>
+      </ul>
       <LayoutHeaderUl />
       <div class="right">
         <RouterLink to="/">品牌</RouterLink>
