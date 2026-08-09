@@ -1,19 +1,9 @@
 <script setup>
-import { onMounted } from 'vue'
-import { getCategoryAPI } from '@/apis/layout.js'
-import { ref } from 'vue'
-import LayoutHeaderUl from './LayoutHeaderUl.vue'
+import { useCategoryStore } from '@/stores/category.js'
 import HeaderCart from './HeaderCart.vue'
 
-const categoryList = ref([])
-const getCategory = async () => {
-  const res = await getCategoryAPI()
-  categoryList.value = res.data
-  console.log('获取头部导航列表', res)
-}
-onMounted(() => {
-  getCategory()
-})
+// 直接复用 pinia store 中的数据，不再自己发请求
+const categoryStore = useCategoryStore()
 </script>
 
 <template>
@@ -23,12 +13,10 @@ onMounted(() => {
         <RouterLink to="/">小兔鲜</RouterLink>
       </h1>
       <ul class="app-header-nav">
-        <li v-for="item in categoryList" :key="item.id">
+        <li v-for="item in categoryStore.categoryList" :key="item.id">
           <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
         </li>
       </ul>
-
-      <LayoutHeaderUl />
       <div class="search">
         <i class="iconfont icon-search"></i>
         <input type="text" placeholder="搜一搜">
@@ -47,6 +35,32 @@ onMounted(() => {
   .container {
     display: flex;
     align-items: center;
+  }
+
+  // 分类导航：横向排列
+  .app-header-nav {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    padding-left: 40px;
+
+    li {
+      width: 38px;
+      text-align: center;
+
+      a {
+        display: inline-block;
+        height: 32px;
+        line-height: 32px;
+        font-size: 16px;
+        white-space: nowrap;
+
+        &:hover {
+          color: $xtxColor;
+          border-bottom: 2px solid $xtxColor;
+        }
+      }
+    }
   }
 
   .logo {
