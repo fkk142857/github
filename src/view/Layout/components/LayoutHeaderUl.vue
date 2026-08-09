@@ -2,7 +2,6 @@
 // 顶部导航菜单
 // 数据后续可改为从 categoryStore 获取(接接口)
 const menuList = [
-  { name: '首页', path: '/' },
   { name: '居家', path: '/category/1005000' },
   { name: '美食', path: '/category/1005001' },
   { name: '服饰', path: '/category/1005002' },

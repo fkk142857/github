@@ -6,6 +6,8 @@ import { useScroll } from '@vueuse/core'
 const { y } = useScroll(window)
 
 
+
+
 </script>
 
 <template>
@@ -14,7 +16,6 @@ const { y } = useScroll(window)
       <RouterLink class="logo" to="/" />
       <!-- 导航区域 -->
       <ul>
-        <li><RouterLink to="/">首页</RouterLink></li>
         <li class="home" v-for="item in useCategoryStore.categoryList" :key="item.id">
           <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
         </li>
