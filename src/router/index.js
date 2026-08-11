@@ -36,6 +36,10 @@ const router = createRouter({
       ],
     }
   ],
+  // 路由跳转时，滚动条自动回到顶部
+  scrollBehavior() {
+    return { top: 0 }
+  }
 })
 
 export default router
