@@ -42,6 +42,7 @@ const load = async () => {
   // 获取下一页的数据
   reqData.value.page++
   const res = await getSubCategoryAPI(reqData.value)
+  // 新老拼接数据
   goodList.value = [...goodList.value, ...res.result.items]
   // 加载完毕 停止监听
   if (res.result.items.length === 0) {

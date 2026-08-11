@@ -1,5 +1,4 @@
 import request from '@/utils/http'
-// import { id } from 'element-plus/es/locales.mjs'
 
 
 export function getCategoryAPI(id) {
@@ -11,7 +10,12 @@ export function getCategoryAPI(id) {
   })
 }
 
-// 获取分类筛选数据（面包屑）
+/**
+ * @description: 获取二级分类列表数据
+ * @param {*} id 分类id
+ * @return {*}
+ */
+
 export const getCategoryFilterAPI = (id) => {
   return request({
     url: '/category/sub/filter',
@@ -21,7 +25,16 @@ export const getCategoryFilterAPI = (id) => {
   })
 }
 
-// 获取分类商品列表
+/**
+ * @description: 获取导航数据
+ * @data {
+     categoryId: 1005000 ,
+     page: 1,
+     pageSize: 20,
+     sortField: 'publishTime' | 'orderNum' | 'evaluateNum'
+   }
+ * @return {*}
+ */
 export const getSubCategoryAPI = (data) => {
   return request({
     url: '/category/goods/temporary',
