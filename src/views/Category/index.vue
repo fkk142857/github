@@ -1,7 +1,7 @@
 <script setup>
 import GoodsItem from '../Home/components/GoodsItem.vue'
-import {useBanner} from './composables/usebanner'
-import { useCategoryStore } from './composables/useCategoryStore'
+import {useBanner} from './composables/usebanner.js'
+import { useCategoryStore } from './composables/useCategoryStore.js'
 
 const { bannerList } = useBanner()
 const { categoryData } = useCategoryStore()

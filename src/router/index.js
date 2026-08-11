@@ -2,10 +2,11 @@
 //createWebHistory 创建 history 模式的路由
 
 import { createRouter, createWebHistory } from 'vue-router'
-import Login from '@/view/Login/index.vue'
-import Layout from '@/view/Layout/index.vue'
-import Category from '@/view/Category/index.vue'
-import Home from '@/view/Home/index.vue'
+import Login from '@/views/Login/index.vue'
+import Layout from '@/views/Layout/index.vue'
+import Category from '@/views/Category/index.vue'
+import Home from '@/views/Home/index.vue'
+import SubCategory from '@/views/SubCategory/index.vue'
 
 
 const router = createRouter({
@@ -27,6 +28,10 @@ const router = createRouter({
         {
           path: 'category/:id',
           component: Category
+        },
+        {
+          path: 'category/sub/:id',
+          component: SubCategory
         }
       ],
     }
