@@ -1,28 +1,10 @@
 <script setup>
 import GoodsItem from '../Home/components/GoodsItem.vue'
-import { useRoute } from 'vue-router'
-import { onMounted, ref } from 'vue'
-import { getCategoryDetailAPI } from '@/apis/layout'
-import { getBannerAPI } from '@/apis/home'
+import {useBanner} from './composables/usebanner'
+import { useCategoryStore } from './composables/useCategoryStore'
 
-
-const categoryData = ref({})
-const route = useRoute()
-const getCategory = async () => {
-  const res = await getCategoryDetailAPI(route.params.id)
-  categoryData.value = res.result
-}
-onMounted(() => getCategory())
-//获取banner
-const bannerList = ref([])
-const getBanner = async () =>{
-  const res = await getBannerAPI({
-    distributionSite: '2'
-  })
-  console.log(res)
-  bannerList.value = res.result
-}
-onMounted(() => getBanner())
+const { bannerList } = useBanner()
+const { categoryData } = useCategoryStore()
 </script>
 
 <template>

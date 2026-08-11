@@ -17,6 +17,8 @@ categoryStore.getCategoryList()
   <LayoutHeader />
   <!-- 添加key 破坏复用机制 强制销毁重建 -->
   <!-- <RouterView :key="$route.fullPath" /> -->
+  <!-- 添加key 破坏复用机制 -->
+  <!-- <RouterView :key="$route.fullPath" /> -->
   <RouterView />
   <LayoutFooter />
   <LayoutFixed />
