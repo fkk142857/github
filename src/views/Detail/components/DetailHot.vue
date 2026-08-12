@@ -1,74 +1,96 @@
 <script setup>
-import { getHotAPI } from '@/apis/home'
+// 以24小时热榜获取数据渲染模版
+import { getHotGoodsAPI } from '@/apis/detail'
+import { computed } from 'vue'
 import { onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+// 设计props参数 适配不同的title和数据
 
 const props = defineProps({
   hotType: {
-    type: Number,
-    default: 1
+    type: Number
   }
 })
 
-const titleMap = {
+// 适配title 1 - 24小时热榜  2-周热榜
+const TYPEMAP = {
   1: '24小时热榜',
   2: '周热榜'
 }
+const title = computed(() => TYPEMAP[props.hotType])
 
+// 1. 封装接口
+// 2. 调用接口渲染模版
 const hotList = ref([])
+const route = useRoute()
 const getHotList = async () => {
-  const res = await getHotAPI({
+  const res = await getHotGoodsAPI({
+    //当前商品详情页的 ID，告诉后端"我要查和这个商品相关的热榜"
+    id: route.params.id,
     type: props.hotType
   })
+  // 保存数据
   hotList.value = res.result
 }
+// 组件挂载完成后，自动调接口获取热榜数据
 onMounted(() => getHotList())
 </script>
 
+
 <template>
-  <div class="detail-hot">
-    <h3>{{ titleMap[hotType] || '热榜' }}</h3>
-    <ul class="hot-list">
-      <li v-for="item in hotList" :key="item.id">
-        <RouterLink to="/">
-          <img v-lazy="item.picture" alt="">
-          <p class="name">{{ item.title }}</p>
-          <p class="desc">{{ item.alt }}</p>
-        </RouterLink>
-      </li>
-    </ul>
+  <div class="goods-hot">
+    <h3>{{ title }}</h3>
+    <!-- 商品区块 -->
+    <RouterLink :to="`/detail/${item.id}`" class="goods-item" v-for="item in hotList" :key="item.id">
+      <img :src="item.picture" alt="" />
+      <p class="name ellipsis">{{ item.name }}</p>
+      <p class="desc ellipsis">{{ item.desc }}</p>
+      <p class="price">&yen;{{ item.price }}</p>
+    </RouterLink>
   </div>
 </template>
 
+
 <style scoped lang="scss">
-.detail-hot {
+.goods-hot {
   h3 {
+    height: 70px;
+    background: $helpColor;
+    color: #fff;
     font-size: 18px;
-    color: #333;
-    margin-bottom: 15px;
+    line-height: 70px;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    font-weight: normal;
   }
-  .hot-list {
-    display: flex;
-    flex-wrap: wrap;
-    li {
-      width: 50%;
-      margin-bottom: 10px;
-      a {
-        display: flex;
-        align-items: center;
-        img {
-          width: 100px;
-          height: 100px;
-          margin-right: 10px;
-        }
-        .name {
-          font-size: 14px;
-          color: #333;
-        }
-        .desc {
-          font-size: 12px;
-          color: #999;
-        }
-      }
+
+  .goods-item {
+    display: block;
+    padding: 20px 30px;
+    text-align: center;
+    background: #fff;
+
+    img {
+      width: 160px;
+      height: 160px;
+    }
+
+    p {
+      padding-top: 10px;
+    }
+
+    .name {
+      font-size: 16px;
+    }
+
+    .desc {
+      color: #999;
+      height: 29px;
+    }
+
+    .price {
+      color: $priceColor;
+      font-size: 20px;
     }
   }
 }

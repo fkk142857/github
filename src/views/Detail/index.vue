@@ -1,7 +1,7 @@
 <script setup>
 import DetailHot from './components/DetailHot.vue'
 import { getDetail } from '@/apis/detail'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useCartStore } from '@/stores/cartStore'
@@ -9,10 +9,16 @@ const cartStore = useCartStore()
 const goods = ref({})
 const route = useRoute()
 const getGoods = async () => {
-  const res = await getDetail(route.params.id)
-  goods.value = res.result
+  try {
+    const res = await getDetail(route.params.id)
+    goods.value = res.result
+  } catch (e) {
+    console.error('获取详情失败:', e)
+  }
 }
 onMounted(() => getGoods())
+// 监听路由参数变化，同组件复用时重新请求
+watch(() => route.params.id, () => getGoods())
 
 // sku规格被操作时
 let skuObj = {}
@@ -52,7 +58,7 @@ const addCart = () => {
 
 <template>
   <div class="xtx-goods-page">
-    <div class="container" v-if="goods.details">
+    <div class="container" v-if="goods.id">
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
@@ -67,7 +73,7 @@ const addCart = () => {
             goods.categories?.[0]?.name
           }}
           </el-breadcrumb-item>
-          <el-breadcrumb-item>抓绒保暖，毛毛虫子儿童运动鞋</el-breadcrumb-item>
+          <el-breadcrumb-item>{{ goods.name }}</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
       <!-- 商品信息 -->
@@ -82,22 +88,18 @@ const addCart = () => {
                 <li>
                   <p>销量人气</p>
                   <p> {{ goods.salesCount }}+ </p>
-                  <p><i class="iconfont icon-task-filling"></i>销量人气</p>
                 </li>
                 <li>
                   <p>商品评价</p>
                   <p>{{ goods.commentCount }}+</p>
-                  <p><i class="iconfont icon-comment-filling"></i>查看评价</p>
                 </li>
                 <li>
                   <p>收藏人气</p>
                   <p>{{ goods.collectCount }}+</p>
-                  <p><i class="iconfont icon-favorite-filling"></i>收藏商品</p>
                 </li>
                 <li>
                   <p>品牌信息</p>
                   <p>{{ goods.brand?.name }}</p>
-                  <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
                 </li>
               </ul>
             </div>
@@ -144,7 +146,7 @@ const addCart = () => {
                 <nav>
                   <a>商品详情</a>
                 </nav>
-                <div class="goods-detail">
+                <div class="goods-detail" v-if="goods.details">
                   <!-- 属性 -->
                   <ul class="attrs">
                     <li v-for="item in goods.details.properties" :key="item.value">
@@ -174,6 +176,10 @@ const addCart = () => {
 
 <style scoped lang='scss'>
 .xtx-goods-page {
+  .bread-container {
+    padding: 25px 0;
+  }
+
   .goods-info {
     min-height: 600px;
     background: #fff;
@@ -181,8 +187,43 @@ const addCart = () => {
 
     .media {
       width: 580px;
-      height: 600px;
       padding: 30px 50px;
+    }
+
+    .goods-sales {
+      display: flex;
+      width: 400px;
+      align-items: center;
+      text-align: center;
+      height: 100px;
+      margin-top: 20px;
+
+      li {
+        flex: 1;
+        position: relative;
+
+        ~li::after {
+          position: absolute;
+          top: 10px;
+          left: 0;
+          height: 50px;
+          border-left: 1px solid #e4e4e4;
+          content: '';
+        }
+
+        p {
+          &:first-child {
+            color: #999;
+            font-size: 14px;
+          }
+
+          &:last-child {
+            color: #666;
+            margin-top: 8px;
+            font-size: 18px;
+          }
+        }
+      }
     }
 
     .spec {
@@ -209,6 +250,65 @@ const addCart = () => {
   .goods-tabs {
     min-height: 600px;
     background: #fff;
+
+    nav {
+      height: 70px;
+      line-height: 70px;
+      display: flex;
+      border-bottom: 1px solid #f5f5f5;
+
+      a {
+        padding: 0 40px;
+        font-size: 18px;
+        position: relative;
+
+        &:first-child {
+          border-right: 1px solid #f5f5f5;
+        }
+
+        &.active {
+          &::before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            bottom: -1px;
+            width: 72px;
+            height: 2px;
+            background: $xtxColor;
+          }
+        }
+      }
+    }
+
+    .goods-detail {
+      padding: 40px;
+
+      .attrs {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+
+        li {
+          display: flex;
+          width: 50%;
+          margin-bottom: 10px;
+
+          .dt {
+            width: 100px;
+            color: #999;
+          }
+
+          .dd {
+            flex: 1;
+            color: #666;
+          }
+        }
+      }
+
+      img {
+        width: 100%;
+      }
+    }
   }
 
   .goods-warn {
@@ -230,15 +330,21 @@ const addCart = () => {
 
   .g-name {
     font-size: 22px;
+    font-weight: 500;
   }
 
   .g-desc {
     color: #999;
-    margin-top: 10px;
+    margin-top: 8px;
+    font-size: 14px;
   }
 
   .g-price {
-    margin-top: 10px;
+    margin-top: 15px;
+    display: flex;
+    align-items: baseline;
+    background: #f8f8f8;
+    padding: 10px;
 
     span {
       &::before {
@@ -249,13 +355,14 @@ const addCart = () => {
       &:first-child {
         color: $priceColor;
         margin-right: 10px;
-        font-size: 22px;
+        font-size: 24px;
+        font-weight: 500;
       }
 
       &:last-child {
         color: #999;
         text-decoration: line-through;
-        font-size: 16px;
+        font-size: 14px;
       }
     }
   }
@@ -410,4 +517,7 @@ const addCart = () => {
 .bread-container {
   padding: 25px 0;
 }
+  .btn {
+    margin-top: 20px;
+  }
 </style>
