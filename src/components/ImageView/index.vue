@@ -28,6 +28,7 @@ const top = ref(0)
 
 const positionX = ref(0)
 const positionY = ref(0)
+// 4. 监听鼠标位置变化
 watch([elementX, elementY, isOutside], () => {
 
   // 如果鼠标没有移入到盒子里面 直接不执行后面的逻辑
@@ -69,7 +70,7 @@ watch([elementX, elementY, isOutside], () => {
       <div class="layer" v-show="!isOutside" :style="{ left: `${left}px`, top: `${top}px` }"></div>
     </div>
     <!-- 小图列表 -->
-    <ul class="small">
+    <ul class="small">//i === activeIndex就会激活class：active。激活active的样式
       <li v-for="(img, i) in imageList" :key="i" @mouseenter="enterhandler(i)" :class="{ active: i === activeIndex }">
         <img :src="img" alt="" />
       </li>
@@ -133,6 +134,7 @@ watch([elementX, elementY, isOutside], () => {
       cursor: pointer;
 
       &:hover,
+      // 当前图片有active样式就会处于激活状态
       &.active {
         border: 2px solid $xtxColor;
       }
