@@ -17,6 +17,7 @@ const TYPEMAP = {
   1: '24小时热榜',
   2: '周热榜'
 }
+//computed 是响应式的，当父组件传入的 hotType 变化时，title 自动更新。
 const title = computed(() => TYPEMAP[props.hotType])
 
 // 1. 封装接口
