@@ -24,7 +24,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     XtxImageView: typeof import('./components/XtxImageView.vue')['default']
-    XtxSku: typeof import('./components/XtxSku.vue')['default']
+    XtxSku: typeof import('./components/XtxSku/index.vue')['default']
   }
   export interface GlobalDirectives {
     vInfiniteScroll: typeof import('element-plus/es')['ElInfiniteScroll']
