@@ -23,6 +23,8 @@ const form = ref({
 // 2. 准备规则对象
 const rules = {
   account: [
+    // trigger:表单校验配置项，用来指定什么时候触发这条校验
+    // blur:表单失去焦点时触发
     { required: true, message: '用户名不能为空', trigger: 'blur' }
   ],
   password: [
