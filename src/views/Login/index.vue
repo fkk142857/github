@@ -33,6 +33,7 @@ const rules = {
   ],
   agree: [
     {
+      // validator:自定义校验规则
       validator: (rule, value, callback) => {
         console.log(value)
         // 自定义校验逻辑
