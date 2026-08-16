@@ -1,5 +1,5 @@
 //封装购物车模块
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
 
@@ -21,7 +21,19 @@ export const useCartStore = defineStore('cart', () => {
       cartList.value.push(goods)
     }
   }
-  return { cartList, addCart }
+
+  // 删除购物车商品(按 skuId)
+  const delCart = (skuId) => {
+    cartList.value = cartList.value.filter((item) => item.skuId !== skuId)
+  }
+
+  // 计算属性:购物车总件数
+  const allCount = computed(() => cartList.value.reduce((sum, item) => sum + item.count, 0))
+
+  // 计算属性:购物车总价
+  const allPrice = computed(() => cartList.value.reduce((sum, item) => sum + item.price * item.count, 0))
+
+  return { cartList, addCart, delCart, allCount, allPrice }
 }, {
   persist: true
 })
