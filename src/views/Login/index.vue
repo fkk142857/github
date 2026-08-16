@@ -4,7 +4,6 @@
 // 表单校验（账号名+密码）
 
 import { ref } from 'vue'
-
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router'
@@ -15,7 +14,7 @@ const userStore = useUserStore()
 
 // 1. 准备表单对象
 const form = ref({
-  account: '18610848230',
+  account: '13888888888',
   password: '123456',
   agree: true
 })

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { loginAPI } from '@/apis/user'
 
 // 用户信息模块
 //
@@ -26,6 +27,12 @@ export const useUserStore = defineStore('user', () => {
     localStorage.setItem('userInfo', JSON.stringify(info))
   }
 
+  // 登录:调用登录接口,成功后把用户信息(token等)存起来
+  const getUserInfo = async ({ account, password }) => {
+    const res = await loginAPI({ account, password })
+    setUserInfo(res.result)
+  }
+
   // 清除用户信息
 
   const clearUserInfo = () => {
@@ -33,5 +40,5 @@ export const useUserStore = defineStore('user', () => {
     localStorage.removeItem('userInfo')
   }
 
-  return { userInfo, setUserInfo, clearUserInfo }
+  return { userInfo, setUserInfo, clearUserInfo, getUserInfo }
 })
