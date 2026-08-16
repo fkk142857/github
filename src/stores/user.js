@@ -18,4 +18,7 @@ export const useUserStore = defineStore('user', () => {
   }
   //以对象的格式return，state和action
   return { userInfo, getUserInfo }
-})
+}, {
+  persist: true
+}
+)

@@ -1,28 +1,27 @@
-import { defineStore } from 'pinia'
+//封装购物车模块
 import { ref } from 'vue'
+import { defineStore } from 'pinia'
+
 
 export const useCartStore = defineStore('cart', () => {
+  // 1. 定义 state
   const cartList = ref([])
-
-  // 添加购物车
+  // 2. 定义 action
   const addCart = (goods) => {
-    const existing = cartList.value.find(item => item.skuId === goods.skuId)
-    if (existing) {
-      existing.count += goods.count
+    //添加购物车操作
+    //已填加-- count + 1
+    //没有添加过 - 直接push
+    //思路：通过匹配传递过来的商品对象中的skuID能不能在cartList中找到，如果能找到，就是添加过
+    const item = cartList.value.find((item) => goods.skuId === item.skuId)
+    if (item) {
+      // 添加过
+      item.count += 1
     } else {
+      // 没有添加过
       cartList.value.push(goods)
     }
   }
-
-  // 删除购物车商品
-  const delCart = (skuId) => {
-    cartList.value = cartList.value.filter(item => item.skuId !== skuId)
-  }
-
-  // 清空购物车
-  const clearCart = () => {
-    cartList.value = []
-  }
-
-  return { cartList, addCart, delCart, clearCart }
+  return { cartList, addCart }
+}, {
+  persist: true
 })

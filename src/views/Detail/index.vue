@@ -40,12 +40,14 @@ const addCart = () => {
   if (skuObj.skuId) {
     console.log(skuObj, cartStore.addCart)
     // 规则已经选择  触发action
+    //.addCart是调用store里定义的【加入购物车的方法】
     cartStore.addCart({
       id: goods.value.id,
       name: goods.value.name,
       picture: goods.value.mainPictures[0],
       price: goods.value.price,
       count: count.value,
+      // skuId
       skuId: skuObj.skuId,
       attrsText: skuObj.specsText,
       selected: true

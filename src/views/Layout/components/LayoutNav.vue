@@ -1,5 +1,7 @@
 <script setup>
+// 引入用户信息
 import { useUserStore } from '@/stores/userStore'
+// 引入路由
 import { useRouter } from 'vue-router'
 const userStore = useUserStore()
 const router = useRouter()
