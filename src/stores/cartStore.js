@@ -24,10 +24,12 @@ export const useCartStore = defineStore('cart', () => {
 
   // 删除购物车商品(按 skuId)
   const delCart = (skuId) => {
+    // 通过 filter 过滤出与传入的 skuId 不相同的商品，生成一个新数组
     cartList.value = cartList.value.filter((item) => item.skuId !== skuId)
   }
 
   // 计算属性:购物车总件数
+  //reduce 方法可以累加数组中的元素，返回一个值
   const allCount = computed(() => cartList.value.reduce((sum, item) => sum + item.count, 0))
 
   // 计算属性:购物车总价
