@@ -89,6 +89,7 @@ const allCheck = (selected) => {
           <span class="red">¥ {{ cartStore.selectedPrice.toFixed(2) }} </span>
         </div>
         <div class="total">
+          <!--  @click="$router.push('/checkout')可以实现页面跳转到/checkout页面 -->
           <el-button size="large" type="primary" @click="$router.push('/checkout')">下单结算</el-button>
         </div>
       </div>

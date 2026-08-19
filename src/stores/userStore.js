@@ -2,8 +2,10 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { loginAPI } from '@/apis/user'
 import { useCartStore } from './cartStore'
+import { mergeCartApi } from '@/apis/cart'
 // 用户信息模块(含 token 等)
 export const useUserStore = defineStore('user', () => {
+  const cartStore = useCartStore()
   // 用户信息,默认空对象,避免模板里 userInfo.token 访问 null 报错
   const userInfo = ref({})
 
@@ -11,7 +13,18 @@ export const useUserStore = defineStore('user', () => {
   const getUserInfo = async ({ account, password }) => {
     const res = await loginAPI({ account, password })
     userInfo.value = res.result
+    //合并购物车
+    //map
+    await mergeCartApi(cartStore.cartList.map(item => {
+      return {
+        skuId: item.skuId,
+        count: item.count,
+        selected: item.selected
+      }
+    }))
+    cartStore.updateNewList()
   }
+
 
   // 清除用户信息(退出登录)
   const clearUserInfo = () => {

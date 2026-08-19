@@ -185,11 +185,16 @@ export default {
     dd {
       flex: 1;
       color: #666;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
 
       >img {
         width: 50px;
         height: 50px;
-        margin-bottom: 4px;
+        margin: 0;
+        flex: 0 0 auto;
         @include sku-state-mixin;
       }
 
@@ -198,7 +203,8 @@ export default {
         height: 30px;
         line-height: 28px;
         padding: 0 20px;
-        margin-bottom: 4px;
+        margin: 0;
+        flex: 0 0 auto;
         @include sku-state-mixin;
       }
     }

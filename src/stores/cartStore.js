@@ -12,7 +12,7 @@ export const useCartStore = defineStore('cart', () => {
   const cartList = ref([])
 
   //抽象获取最新购物车列表action函数
-  const updateCartList = async () => {
+  const updateNewList = async () => {
     const res = await findNewCartListAPI()
     cartList.value = res.result
   }
@@ -22,7 +22,7 @@ export const useCartStore = defineStore('cart', () => {
     if (isLogin.value) {
       //登陆后的加入购车逻辑、
       await insertCartAPI({ skuId, count })
-      updateCartList()
+      updateNewList()
     } else {
       //添加购物车操作
       //已填加-- count + 1
@@ -45,7 +45,7 @@ export const useCartStore = defineStore('cart', () => {
     if (isLogin.value) {
       // 后端要求 ids 是数组，把单个 skuId 包成数组传入
       await delCartAPI([skuId])
-      updateCartList()
+      updateNewList()
     } else {
       // 先找到要删除商品的下标
       const idx = cartList.value.findIndex((item) => item.skuId === skuId)
@@ -87,7 +87,7 @@ export const useCartStore = defineStore('cart', () => {
   // 计算属性:已选中的商品总价
   const selectedPrice = computed(() => cartList.value.filter((item) => item.selected).reduce((sum, item) => sum + item.price * item.count, 0))
 
-  return { clearCart, cartList, addCart, delCart, allCount, allPrice, singleCheck, allCheck, isAll, selectedCount, selectedPrice, }
+  return { updateNewList, clearCart, cartList, addCart, delCart, allCount, allPrice, singleCheck, allCheck, isAll, selectedCount, selectedPrice, }
 }, {
   persist: true
 })
