@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { useCategoryStore } from '@/stores/category.js'
+import { useCategoryStore } from '@/stores/categoryStore.js'
 
 const categoryStore = useCategoryStore()
 // 记录当前鼠标悬停的分类 id，hover 到哪个分类才渲染该分类弹层的商品图

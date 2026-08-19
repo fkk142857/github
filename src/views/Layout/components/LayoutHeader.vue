@@ -1,5 +1,5 @@
 <script setup>
-import { useCategoryStore } from '@/stores/category.js'
+import { useCategoryStore } from '@/stores/categoryStore.js'
 import HeaderCart from './HeaderCart.vue'
 
 // 直接复用 pinia store 中的数据，不再自己发请求

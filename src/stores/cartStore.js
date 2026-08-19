@@ -1,8 +1,8 @@
 //封装购物车模块
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { useUserStore } from './user'
-import { insertCartAPI, findNewCartListAPI } from '../apis/cart'
+import { useUserStore } from './userStore'
+import { insertCartAPI, findNewCartListAPI, delCartAPI } from '../apis/cart'
 
 
 export const useCartStore = defineStore('cart', () => {
@@ -10,14 +10,19 @@ export const useCartStore = defineStore('cart', () => {
   const isLogin = computed(() => userStore.userInfo.token)
   // 1. 定义 state
   const cartList = ref([])
+
+  //抽象获取最新购物车列表action函数
+  const updateCartList = async () => {
+    const res = await findNewCartListAPI()
+    cartList.value = res.result
+  }
   // 2. 定义 action
   const addCart = async (goods) => {
     const { skuId, count } = goods
     if (isLogin.value) {
       //登陆后的加入购车逻辑、
       await insertCartAPI({ skuId, count })
-      const res = await findNewCartListAPI()
-      cartList.value = res.result
+      updateCartList()
     } else {
       //添加购物车操作
       //已填加-- count + 1
@@ -36,11 +41,22 @@ export const useCartStore = defineStore('cart', () => {
   }
 
   // 删除购物车商品(按 skuId)
-  const delCart = (skuId) => {
-    // 通过 filter 过滤出与传入的 skuId 不相同的商品，生成一个新数组
-    cartList.value = cartList.value.filter((item) => item.skuId !== skuId)
+  const delCart = async (skuId) => {
+    if (isLogin.value) {
+      // 后端要求 ids 是数组，把单个 skuId 包成数组传入
+      await delCartAPI([skuId])
+      updateCartList()
+    } else {
+      // 先找到要删除商品的下标
+      const idx = cartList.value.findIndex((item) => item.skuId === skuId)
+      // 找到才删除(找不到时 findIndex 返回 -1，需要避免误删)
+      if (idx !== -1) cartList.value.splice(idx, 1)
+    }
   }
-
+  //退出登陆后，清除购物车
+  const clearCart = () => {
+    cartList.value = []
+  }
   // 计算属性:购物车总件数
   //reduce 方法可以累加数组中的元素，返回一个值
   const allCount = computed(() => cartList.value.reduce((sum, item) => sum + item.count, 0))
@@ -71,7 +87,7 @@ export const useCartStore = defineStore('cart', () => {
   // 计算属性:已选中的商品总价
   const selectedPrice = computed(() => cartList.value.filter((item) => item.selected).reduce((sum, item) => sum + item.price * item.count, 0))
 
-  return { cartList, addCart, delCart, allCount, allPrice, singleCheck, allCheck, isAll, selectedCount, selectedPrice }
+  return { clearCart, cartList, addCart, delCart, allCount, allPrice, singleCheck, allCheck, isAll, selectedCount, selectedPrice, }
 }, {
   persist: true
 })

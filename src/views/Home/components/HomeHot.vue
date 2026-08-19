@@ -29,11 +29,11 @@ onMounted(() => getHotList())
 <style scoped lang='scss'>
 .goods-list {
   display: flex;
-  justify-content: space-between;
-  height: 426px;
+  flex-wrap: wrap;
+  gap: 10px;
 
   li {
-    width: 306px;
+    width: 300px;
     height: 406px;
     transition: all .5s;
 
@@ -43,8 +43,8 @@ onMounted(() => getHotList())
     }
 
     img {
-      width: 306px;
-      height: 306px;
+      width: 300px;
+      height: 300px;
     }
 
     p {

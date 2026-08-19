@@ -7,6 +7,8 @@ export function useCategoryStore() {
   const categoryData = ref({})
   const route = useRoute()
   const getCategory = async () => {
+    // 没有 id(如 /category/undefined)时不发请求，避免 400
+    if (!route.params.id) return
     const res = await getCategoryDetailAPI(route.params.id)
     categoryData.value = res.result
   }

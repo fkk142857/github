@@ -117,8 +117,14 @@ const { categoryData } = useCategoryStore()
 
     .body {
       display: flex;
-      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
       padding: 0 40px 30px;
+
+      :deep(.goods-item) {
+        width: 280px;
+        flex-shrink: 0;
+      }
     }
   }
 
@@ -128,7 +134,8 @@ const { categoryData } = useCategoryStore()
 }
 
 .home-banner {
-  width: 1240px;
+  width: 100%;
+  max-width: 1240px;
   height: 500px;
   margin: 0 auto;
 

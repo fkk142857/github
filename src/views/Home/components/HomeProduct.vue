@@ -65,6 +65,7 @@ onMounted(() => getGoods())
       height: 610px;
       margin-right: 10px;
       position: relative;
+      flex-shrink: 0;
 
       img {
         width: 100%;
@@ -101,23 +102,14 @@ onMounted(() => getGoods())
     }
 
     .goods-list {
-      width: 990px;
+      flex: 1;
       display: flex;
       flex-wrap: wrap;
+      gap: 10px;
 
       li {
         width: 240px;
         height: 300px;
-        margin-right: 10px;
-        margin-bottom: 10px;
-
-        &:nth-last-child(-n + 4) {
-          margin-bottom: 0;
-        }
-
-        &:nth-child(4n) {
-          margin-right: 0;
-        }
       }
     }
 

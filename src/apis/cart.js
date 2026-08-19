@@ -23,3 +23,16 @@ export const findNewCartListAPI = () => {
     method: 'get'
   })
 }
+
+
+//删除购物车
+// ids 是数组(后端 BatchDeleteCartVo.ids 为 List，支持批量删除)
+export const delCartAPI = (ids) => {
+  return request({
+    url: '/member/cart',
+    method: 'delete',
+    data: {
+      ids
+    }
+  })
+}
