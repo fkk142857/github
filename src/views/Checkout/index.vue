@@ -1,21 +1,33 @@
 <script setup>
 import { getCheckInfoAPI, createOrderAPI } from '@/apis/checkout'
 import { useRouter } from 'vue-router'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useCartStore } from '@/stores/cartStore'
 const cartStore = useCartStore()
 const router = useRouter()
 // 获取结算信息
-const checkInfo = ref({}) // 订单对象
-const curAddress = ref({}) // 默认地址
+const checkInfo = ref({ goods: [], userAddresses: [], summary: {} }) // 订单对象
+const curAddress = ref(null) // 默认地址
+const checkoutGoods = computed(() => {
+  if (checkInfo.value.goods?.length) return checkInfo.value.goods
+
+  return cartStore.cartList
+    .filter(item => item.selected)
+    .map(item => ({
+      ...item,
+      totalPrice: item.price * item.count,
+      totalPayPrice: item.price * item.count
+    }))
+})
 const getCheckInfo = async () => {
+  // 先把本地购物车同步到服务端，保证 /member/order/pre 能拿到最新有效商品和金额明细
+  await cartStore.syncCart()
   const res = await getCheckInfoAPI()
   checkInfo.value = res.result
   // 适配默认地址
   // 从地址列表中筛选出来 isDefault === 0 默认的那一项
   //find是查找一个符合条件的元素，返回符合条件的元素，没有返回undefined
-  const item = checkInfo.value.userAddresses.find(item => item.isDefault === 0)
-  curAddress.value = item
+  curAddress.value = checkInfo.value.userAddresses.find(item => item.isDefault === 0) || null
 }
 
 onMounted(() => getCheckInfo())
@@ -29,6 +41,7 @@ const activeAddress = ref({})
 const switchAddress = (item) => {
   activeAddress.value = item
 }
+//
 const confirm = () => {
   curAddress.value = activeAddress.value
   showDialog.value = false
@@ -42,7 +55,7 @@ const createOrder = async () => {
     payType: 1,
     payChannel: 1,
     buyerMessage: '',
-    goods: checkInfo.value.goods.map(item => {
+    goods: checkoutGoods.value.map(item => {
       return {
         skuId: item.skuId,
         count: item.count
@@ -53,6 +66,7 @@ const createOrder = async () => {
   const orderId = res.result.id
   router.push({
     path: '/pay',
+    // query传递参数
     query: {
       id: orderId
     }
@@ -99,7 +113,7 @@ const createOrder = async () => {
               </tr>
             </thead>
             <tbody>
-              <tr v-for="i in checkInfo.goods" :key="i.id">
+              <tr v-for="i in checkoutGoods" :key="i.skuId">
                 <td>
                   <a href="javascript:;" class="info">
                     <img :src="i.picture" alt="">
@@ -110,7 +124,7 @@ const createOrder = async () => {
                   </a>
                 </td>
                 <td>&yen;{{ i.price }}</td>
-                <td>{{ i.price }}</td>
+                <td>{{ i.count }}</td>
                 <td>&yen;{{ i.totalPrice }}</td>
                 <td>&yen;{{ i.totalPayPrice }}</td>
               </tr>
@@ -141,15 +155,15 @@ const createOrder = async () => {
             </dl>
             <dl>
               <dt>商品总价：</dt>
-              <dd>¥{{ checkInfo.summary?.totalPrice.toFixed(2) }}</dd>
+              <dd>¥{{ (checkInfo.summary?.totalPrice ?? 0).toFixed(2) }}</dd>
             </dl>
             <dl>
               <dt>运<i></i>费：</dt>
-              <dd>¥{{ checkInfo.summary?.postFee.toFixed(2) }}</dd>
+              <dd>¥{{ (checkInfo.summary?.postFee ?? 0).toFixed(2) }}</dd>
             </dl>
             <dl>
               <dt>应付总额：</dt>
-              <dd class="price">{{ checkInfo.summary?.totalPayPrice.toFixed(2) }}</dd>
+              <dd class="price">{{ (checkInfo.summary?.totalPayPrice ?? 0).toFixed(2) }}</dd>
             </dl>
           </div>
         </div>
@@ -163,6 +177,7 @@ const createOrder = async () => {
   <!-- 切换地址 -->
   <el-dialog v-model="showDialog" title="切换收货地址" width="30%" center>
     <div class="addressWrapper">
+      <!-- 通过动态类名：class控制激活样式类型active是否存在，判断条件为：激活对象的id === 当前项id -->
       <div class="text item" :class="{ active: activeAddress.id === item.id }" @click="switchAddress(item)"
         v-for="item in checkInfo.userAddresses" :key="item.id">
         <ul>

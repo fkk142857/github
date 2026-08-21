@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { useUserStore } from './userStore'
-import { insertCartAPI, findNewCartListAPI, delCartAPI } from '../apis/cart'
+import { insertCartAPI, findNewCartListAPI, delCartAPI, updateCartAPI, mergeCartApi } from '../apis/cart'
 
 
 export const useCartStore = defineStore('cart', () => {
@@ -65,17 +65,39 @@ export const useCartStore = defineStore('cart', () => {
   const allPrice = computed(() => cartList.value.reduce((sum, item) => sum + item.price * item.count, 0))
 
   // 单选:切换某个商品(skuId)的选中状态
-  const singleCheck = (skuId, selected) => {
+  const singleCheck = async (skuId, selected) => {
     //通过skuId找到要修改的那一项，让后把他的selected修改为传过来的selected
     //find方法是找出数组中第一个满足条件的元素，返回这个元素本身；找不到则返回undefined
     const item = cartList.value.find((item) => item.skuId === skuId)
-    if (item) item.selected = selected
+    if (!item) return
+    if (isLogin.value) await updateCartAPI(skuId, { selected })
+    item.selected = selected
   }
 
   // 全选/全不选
-  const allCheck = (selected) => {
+  const allCheck = async (selected) => {
     //把cartList中的每一项selected都设置为true（勾选状态）
+    if (isLogin.value) {
+      await Promise.all(cartList.value.map(item => updateCartAPI(item.skuId, { selected })))
+    }
     cartList.value.forEach((item) => { item.selected = selected })
+  }
+
+  const updateCount = async (skuId, count) => {
+    const item = cartList.value.find(item => item.skuId === skuId)
+    if (!item) return
+    if (isLogin.value) await updateCartAPI(skuId, { count })
+    item.count = count
+  }
+
+  const syncCart = async () => {
+    if (!isLogin.value) return
+    await mergeCartApi(cartList.value.map(item => ({
+      skuId: item.skuId,
+      selected: item.selected,
+      count: item.count
+    })))
+    await updateNewList()
   }
 
   // 计算属性:是否全选(列表非空且每件都选中)
@@ -87,7 +109,7 @@ export const useCartStore = defineStore('cart', () => {
   // 计算属性:已选中的商品总价
   const selectedPrice = computed(() => cartList.value.filter((item) => item.selected).reduce((sum, item) => sum + item.price * item.count, 0))
 
-  return { updateNewList, clearCart, cartList, addCart, delCart, allCount, allPrice, singleCheck, allCheck, isAll, selectedCount, selectedPrice, }
+  return { updateNewList, clearCart, cartList, addCart, delCart, allCount, allPrice, singleCheck, allCheck, updateCount, syncCart, isAll, selectedCount, selectedPrice, }
 }, {
   persist: true
 })

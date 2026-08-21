@@ -1,18 +1,28 @@
 <script setup>
 import { useCartStore } from '@/stores/cartStore'
+import { useRouter } from 'vue-router'
 const cartStore = useCartStore()
+const router = useRouter()
 
 // 单选回调
 const singleCheck = (i, selected) => {
-  console.log(i, selected)
   // store cartList 数组 无法知道要修改谁的选中状态？
   // 除了selected补充一个用来筛选的参数 - skuId
   cartStore.singleCheck(i.skuId, selected)
 }
 
+const updateCount = (i, count) => {
+  cartStore.updateCount(i.skuId, count)
+}
+
 
 const allCheck = (selected) => {
   cartStore.allCheck(selected)
+}
+
+const goCheckout = async () => {
+  await cartStore.syncCart()
+  router.push('/checkout')
 }
 </script>
 
@@ -54,7 +64,7 @@ const allCheck = (selected) => {
                 <p>&yen;{{ i.price }}</p>
               </td>
               <td class="tc">
-                <el-input-number v-model="i.count" />
+                <el-input-number :model-value="i.count" @change="(count) => updateCount(i, count)" />
               </td>
               <td class="tc">
                 <p class="f16 red">&yen;{{ (i.price * i.count).toFixed(2) }}</p>
@@ -90,7 +100,7 @@ const allCheck = (selected) => {
         </div>
         <div class="total">
           <!--  @click="$router.push('/checkout')可以实现页面跳转到/checkout页面 -->
-          <el-button size="large" type="primary" @click="$router.push('/checkout')">下单结算</el-button>
+          <el-button size="large" type="primary" @click="goCheckout">下单结算</el-button>
         </div>
       </div>
     </div>
