@@ -1,0 +1,31 @@
+import { computed, onUnmounted, ref } from 'vue'
+
+export const useCountDown = () => {
+  const time = ref(0)
+  let timer
+
+  const formatTime = computed(() => {
+    const minutes = Math.floor(time.value / 60)
+    const seconds = time.value % 60
+    const minuteText = String.fromCharCode(20998)
+    const secondText = String.fromCharCode(31186)
+    return `${String(minutes).padStart(2, '0')}${minuteText}${String(seconds).padStart(2, '0')}${secondText}`
+  })
+
+  const start = (currentTime) => {
+    const seconds = Number(currentTime)
+    time.value = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 10 * 60
+    clearInterval(timer)
+    timer = setInterval(() => {
+      if (time.value <= 0) {
+        clearInterval(timer)
+        return
+      }
+      time.value--
+    }, 1000)
+  }
+  // 组件销毁时清除定时器
+  onUnmounted(() => clearInterval(timer))
+
+  return { formatTime, start }
+}

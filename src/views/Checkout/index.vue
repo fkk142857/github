@@ -3,6 +3,7 @@ import { getCheckInfoAPI, createOrderAPI } from '@/apis/checkout'
 import { useRouter } from 'vue-router'
 import { computed, onMounted, ref } from 'vue'
 import { useCartStore } from '@/stores/cartStore'
+
 const cartStore = useCartStore()
 const router = useRouter()
 // 获取结算信息
