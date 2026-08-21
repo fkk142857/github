@@ -22,6 +22,9 @@ onMounted(() => getPayInfo())
 const baseURL = 'http://pcapi-xiaotuxian-front-devtest.itheima.net/'
 const backURL = 'http://127.0.0.1:5173/paycallback'
 const redirectUrl = encodeURIComponent(backURL)
+//baseURL（环境变量） + pay/aliPay? （后端接口路径）+ orderId= （将route.query.id的值赋值给他）
+// + route.query.id （前端路由提供的对象里包含的有id）+ '&redirect=' （&可以拼接多个参数）+
+// redirectUrl（前端的回调地址）
 const payUrl = `${baseURL}pay/aliPay?orderId=${route.query.id}&redirect=${redirectUrl}`
 </script>
 
