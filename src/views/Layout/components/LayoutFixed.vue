@@ -1,9 +1,11 @@
 <script setup>
 import { useCategoryStore } from '@/stores/categoryStore.js';
-import LayoutHeaderUl from './LayoutHeaderUl.vue'
 // vueUse
 import { useScroll } from '@vueuse/core'
 const { y } = useScroll(window)
+
+// 分类导航数据直接复用接口数据(store),避免写死 id 过期导致 404
+const categoryStore = useCategoryStore()
 
 
 
@@ -14,13 +16,12 @@ const { y } = useScroll(window)
   <div class="app-header-sticky" :class="{ show: y > 78 }">
     <div class="container">
       <RouterLink class="logo" to="/" />
-      <!-- 导航区域 -->
-      <ul>
-        <li class="home" v-for="item in useCategoryStore.categoryList" :key="item.id">
+      <!-- 导航区域:渲染接口分类,链接指向真实分类 id -->
+      <ul class="app-header-nav">
+        <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
           <RouterLink :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
         </li>
       </ul>
-      <LayoutHeaderUl />
       <div class="right">
         <RouterLink to="/">品牌</RouterLink>
         <RouterLink to="/">专题</RouterLink>
@@ -62,6 +63,32 @@ const { y } = useScroll(window)
     height: 80px;
     background: url("@/assets/images/logo.png") no-repeat right 2px;
     background-size: 160px auto;
+  }
+
+  // 分类导航:横向排列(数据来自接口,与主头部一致)
+  .app-header-nav {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    padding-left: 40px;
+
+    li {
+      width: 38px;
+      text-align: center;
+
+      a {
+        display: inline-block;
+        height: 32px;
+        line-height: 32px;
+        font-size: 16px;
+        white-space: nowrap;
+
+        &:hover {
+          color: $xtxColor;
+          border-bottom: 2px solid $xtxColor;
+        }
+      }
+    }
   }
 
   .right {
