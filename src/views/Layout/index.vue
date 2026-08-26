@@ -25,11 +25,13 @@ onMounted(() => {
 <template>
   <LayoutNav />
   <LayoutHeader />
-  <!-- 添加key 破坏复用机制 强制销毁重建 -->
-  <!-- <RouterView :key="$route.fullPath" /> -->
-  <!-- 添加key 破坏复用机制 -->
-  <!-- <RouterView :key="$route.fullPath" /> -->
-  <RouterView />
+  <!-- keep-alive 缓存页面:只缓存 Home(低频变化),切走再回来不重新挂载/不发请求/秒开 -->
+  <!-- 其他页面(详情/订单/支付等)数据变化频繁,不缓存,保持每次重新请求 -->
+  <RouterView v-slot="{ Component }">
+    <KeepAlive :include="['Home']">
+      <component :is="Component" />
+    </KeepAlive>
+  </RouterView>
   <LayoutFooter />
   <LayoutFixed />
 </template>

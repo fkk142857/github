@@ -2,19 +2,22 @@
 //createWebHistory 创建 history 模式的路由
 
 import { createRouter, createWebHistory } from 'vue-router'
-import Login from '@/views/Login/index.vue'
-import Layout from '@/views/Layout/index.vue'
-import Category from '@/views/Category/index.vue'
-import Home from '@/views/Home/index.vue'
-import SubCategory from '@/views/SubCategory/index.vue'
-import Detail from '@/views/Detail/index.vue'
-import CartList from '@/views/CartList/index.vue'
-import Checkout from '@/views/Checkout/index.vue'
-import Pay from '@/views/Pay/index.vue'
-import PayBack from '@/views/Pay/PayBack.vue'
-import Member from '@/views/Member/index.vue'
-import UserInfo from '@/views/Member/components/UserInfo.vue'
-import UserOrder from '@/views/Member/components/UserOrder.vue'
+
+// 路由懒加载:页面组件改为动态 import,只有访问到对应路由时才加载该页面的 JS,
+// 首屏只加载首页所需代码,减少首屏加载体积、加快响应
+const Login = () => import('@/views/Login/index.vue')
+const Layout = () => import('@/views/Layout/index.vue')
+const Category = () => import('@/views/Category/index.vue')
+const Home = () => import('@/views/Home/index.vue')
+const SubCategory = () => import('@/views/SubCategory/index.vue')
+const Detail = () => import('@/views/Detail/index.vue')
+const CartList = () => import('@/views/CartList/index.vue')
+const Checkout = () => import('@/views/Checkout/index.vue')
+const Pay = () => import('@/views/Pay/index.vue')
+const PayBack = () => import('@/views/Pay/PayBack.vue')
+const Member = () => import('@/views/Member/index.vue')
+const UserInfo = () => import('@/views/Member/components/UserInfo.vue')
+const UserOrder = () => import('@/views/Member/components/UserOrder.vue')
 
 
 const router = createRouter({

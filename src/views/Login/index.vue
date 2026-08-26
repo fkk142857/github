@@ -62,8 +62,9 @@ const doLogin = () => {
       await userStore.getUserInfo({ account, password })
       // 1. 提示用户
       ElMessage({ type: 'success', message: '登录成功' })
-      // 2. 跳转首页
-      router.replace({ path: '/' })
+      // 2. 跳转:token 失效场景下支持回跳原页面,否则回首页
+      const redirect = router.currentRoute.value.query.redirect
+      router.replace(redirect || '/')
     }
   })
 }

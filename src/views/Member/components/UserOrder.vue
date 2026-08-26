@@ -14,15 +14,24 @@ const tabTypes = [
 // 获取订单列表
 const orderList = ref([])
 const total = ref(0)
+// 加载中状态:订单接口响应慢,防止请求期间页面空白
+const loading = ref(false)
 const params = ref({
   orderState: 0,
   page: 1,
   pageSize: 2
 })
 const getOrderList = async () => {
-  const res = await getUserOrder(params.value)
-  orderList.value = res.result.items
-  total.value = res.result.counts
+  loading.value = true
+  try {
+    const res = await getUserOrder(params.value)
+    orderList.value = res.result.items
+    total.value = res.result.counts
+  } catch (e) {
+    console.error('获取订单失败:', e)
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(() => getOrderList())
@@ -61,8 +70,8 @@ const fomartPayState = (payState) => {
       <!-- tab切换 -->
       <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" />
 
-      <div class="main-container">
-        <div class="holder-container" v-if="orderList.length === 0">
+      <div class="main-container" v-loading="loading">
+        <div class="holder-container" v-if="orderList.length === 0 && !loading">
           <el-empty description="暂无订单数据" />
         </div>
         <div v-else>

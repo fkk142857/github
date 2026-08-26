@@ -9,13 +9,17 @@ import { useCartStore } from '@/stores/cartStore'
 // import XtxSku from '@/components/XtxSku/index.vue'
 const cartStore = useCartStore()
 const goods = ref({})
+// 加载失败标记:接口报错(如 token 失效)时给出提示和重试按钮,避免白屏
+const loadError = ref(false)
 const route = useRoute()
 const getGoods = async () => {
+  loadError.value = false
   try {
     const res = await getDetail(route.params.id)
     goods.value = res.result
   } catch (e) {
     console.error('获取详情失败:', e)
+    loadError.value = true
   }
 }
 onMounted(() => getGoods())
@@ -62,7 +66,13 @@ const addCart = () => {
 
 <template>
   <div class="xtx-goods-page">
-    <div class="container" v-if="goods.id">
+    <!-- 加载失败:显示空状态+重试按钮,避免整页白屏 -->
+    <div class="container" v-if="loadError">
+      <el-empty description="商品加载失败，请稍后重试">
+        <el-button type="primary" @click="getGoods">重新加载</el-button>
+      </el-empty>
+    </div>
+    <div class="container" v-else-if="goods.id">
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
